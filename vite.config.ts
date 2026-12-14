@@ -15,6 +15,9 @@ const cssTargets = browserslistToTargets(
 
 export default defineConfig(() => {
   return {
+    // Les assets sont servis depuis la racine sur Vercel, mais depuis un
+    // sous-dossier sur GitHub Pages (ex. /BeTax/). VITE_BASE permet aux deux.
+    base: process.env.VITE_BASE || '/',
     css: {
       transformer: 'lightningcss' as const,
       lightningcss: {

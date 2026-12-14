@@ -1,0 +1,6 @@
+{
+  "name": "BeTax",
+  "description": "Application d'information sur les lignes, temps d'attente et affluence des taxi-be à Antananarivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

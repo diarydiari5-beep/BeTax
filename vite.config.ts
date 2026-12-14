@@ -1,11 +1,29 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import browserslist from 'browserslist';
+import {browserslistToTargets} from 'lightningcss';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+// Cibles volontairement plus anciennes (Chrome/WebView 87, Safari/iOS 14) :
+// Lightning CSS génère alors des couleurs de secours compatibles pour
+// oklch(), color-mix() et les dégradés interpolés en oklab.
+const cssTargets = browserslistToTargets(
+  browserslist('chrome >= 87, safari >= 14, ios_saf >= 14, firefox >= 78, edge >= 88')
+);
+
 export default defineConfig(() => {
   return {
+    css: {
+      transformer: 'lightningcss' as const,
+      lightningcss: {
+        targets: cssTargets,
+      },
+    },
+    build: {
+      cssMinify: 'lightningcss' as const,
+    },
     plugins: [
       react(),
       tailwindcss(),

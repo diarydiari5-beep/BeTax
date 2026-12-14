@@ -16,6 +16,9 @@
     /* Évite le redimensionnement automatique du texte (iOS) */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Empêche le « mode sombre automatique » des navigateurs mobiles
+       de transformer les couleurs de l'application claire. */
+    color-scheme: light;
   }
 
   body {
@@ -169,6 +172,25 @@
 }
 .animate-fade-in {
   animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Compatibilité anciens navigateurs mobiles :
+   Tailwind 4 interpole les dégradés en `oklab`, syntaxe ignorée avant
+   Chrome 111 / Safari 16.2. Sans ce repli, les cartes dégradées
+   (Accueil : Réserver / Trafic) deviennent transparentes. */
+@supports not (background: linear-gradient(in oklab, red, blue)) {
+  .bg-gradient-to-br,
+  .bg-linear-to-br {
+    --tw-gradient-position: to bottom right;
+  }
+  .bg-gradient-to-r,
+  .bg-linear-to-r {
+    --tw-gradient-position: to right;
+  }
+  .bg-gradient-to-b,
+  .bg-linear-to-b {
+    --tw-gradient-position: to bottom;
+  }
 }
 
 /* Pulsing dot for live bus */
